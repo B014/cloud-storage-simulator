@@ -1,9 +1,19 @@
+MAX_STORAGE = 100
 files = []
 def upload_file():
     filename = input("Enter file name:")
-    size = float(input("Enter file size(MB)"))
-    files.append({"name":filename, "size":size})
-    print("files uploaded successfully!")
+    size = float(input("Enter file size(MB):"))
+    used_storage = sum(file["size"] for file in files)
+    remaining_storage = MAX_STORAGE - used_storage
+
+    if size <= remaining_storage:
+        files.append({
+            "name": filename,
+            "size": size
+        })
+        print("File uploaded successfully!")
+    else:
+        print("Not enough storage!")
 def view_files():
     if not files:
         print("No files stored yet.")
